@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Prank 😈</title>
+<style>
+body {
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111;
+  color: white;
+  font-family: Arial;
+  overflow: hidden;
+}
+
+.box {
+  text-align: center;
+}
+
+button {
+  position: absolute;
+  padding: 15px 30px;
+  font-size: 20px;
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  background: hotpink;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>Masz niespodziankę 🎁</h1>
+  <p>Kliknij przycisk 😈</p>
+</div>
+
+<button id="btn">Kliknij mnie</button>
+
+<script>
+const btn = document.getElementById("btn");
+
+function uciekaj() {
+  const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+btn.addEventListener("mouseover", uciekaj);
+btn.addEventListener("touchstart", uciekaj);
+
+btn.addEventListener("click", () => {
+  alert("Hahaha dałaś się złapać 😂");
+});
+
+uciekaj();
+</script>
+
+</body>
+</html>
